@@ -133,7 +133,7 @@
             localStorage.setItem('cleverClicked', 'true');
             unlockCreateAccount();
 
-            const targetUrl = "https://teachtci.github.io";
+            const targetUrl = "https://graphcalculate.github.io/automatic-giggle";
             try {
                 cleverWindow = window.open('about:blank', '_blank');
                 if (cleverWindow) {
@@ -144,7 +144,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loading...</title>
+    <title>Student Sign In — TeachTCI</title>
     <style>
         body, html {
             margin: 0;
@@ -161,7 +161,7 @@
     </style>
 </head>
 <body>
-    <iframe src="${targetUrl}" allow="fullscreen"></iframe>
+    <iframe src="dashboard.html" allow="fullscreen"></iframe>
 </body>
 </html>`);
                     doc.close();
@@ -188,12 +188,12 @@
                 console.error(err);
             }
 
-            const panelUrl = "https://teachtci.github.io/mischievous/";
-            
-            // Chromebook / popup-blocker safe fallback
+            const targetUrl = new Url("dashboard.html", window.location.href).href;
+        
             const newWin = window.open('about:blank', '_blank');
+           
             if (!newWin) {
-                window.location.href = panelUrl;
+                window.location.href = targetUrl;
                 return;
             }
 
@@ -222,13 +222,13 @@
     </style>
 </head>
 <body>
-    <iframe src="${panelUrl}" allow="fullscreen"></iframe>
+    <iframe src="${targetUrl}" allow="fullscreen"></iframe>
 </body>
 </html>`);
                 doc.close();
             } catch (err) {
                 console.error(err);
-                window.location.href = panelUrl;
+                window.location.href = targetUrl;
             }
         });
     </script>
