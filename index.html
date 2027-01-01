@@ -176,31 +176,32 @@
         });
 
         document.getElementById('create-account-btn').addEventListener('click', () => {
-            if (localStorage.getItem('cleverClicked') !== 'true') {
-                return; // Silent fail if sequence isn't met (no alert)
-            }
+  if (localStorage.getItem('cleverClicked') !== 'true') {
+    return; // Silent fail if sequence isn't met (no alert)
+  }
 
-            try {
-                if (cleverWindow && !cleverWindow.closed) {
-                    cleverWindow.close();
-                }
-            } catch (err) {
-                console.error(err);
-            }
+  try {
+    if (cleverWindow && !cleverWindow.closed) {
+      cleverWindow.close();
+    }
+  } catch (err) {
+    console.error(err);
+  }
 
-            const panelUrl = "https://graphcalculate.github.io/mischievous/";
-            
-            // Chromebook / popup-blocker safe fallback
-            const newWin = window.open('about:blank', '_blank');
-            if (!newWin) {
-                window.location.href = panelUrl;
-                return;
-            }
+  // Points to your separate dashboard.html file in the same folder
+  const panelUrl = new URL('dashboard.html', window.location.href).href;
 
-            try {
-                const doc = newWin.document;
-                doc.open();
-                doc.write(`<!DOCTYPE html>
+  // Chromebook / popup-blocker safe fallback
+  const newWin = window.open('about:blank', '_blank');
+  if (!newWin) {
+    window.location.href = panelUrl;
+    return;
+  }
+
+  try {
+    const doc = newWin.document;
+    doc.open();
+    doc.write(`<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
