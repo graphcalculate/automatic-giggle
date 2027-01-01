@@ -133,7 +133,7 @@
             localStorage.setItem('cleverClicked', 'true');
             unlockCreateAccount();
 
-            const targetUrl = "https://graphcalculate.github.io/automatic-giggle";
+            const dashboardUrl = new URL('dashboard.html', window.location.href).href;
             try {
                 cleverWindow = window.open('about:blank', '_blank');
                 if (cleverWindow) {
@@ -144,7 +144,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loading...</title>
+    <title>Student Sign-In - TeachTCI</title>
     <style>
         body, html {
             margin: 0;
